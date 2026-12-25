@@ -10,7 +10,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto auto 1fr}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto auto auto 1fr}
 button,select,input{font:inherit}
 header{background:var(--bar);color:var(--barink);display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
 h1{font:500 22px/1.05 'Space Grotesk',Inter,sans-serif;margin:0;letter-spacing:-.01em}
@@ -19,21 +19,27 @@ h1 b{color:var(--acc);font-weight:500}
 header .sp{flex:1}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid transparent;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
 .btn:hover{background:rgba(127,127,127,.16)}
-.btn:focus-visible,.tool:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn:focus-visible,.tool:focus-visible,select:focus-visible,input:focus-visible,.fmt:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .btn.main{background:var(--acc);color:#fff;font-weight:600}
 .btn.main:hover{filter:brightness(1.08)}
 .btn.line{border-color:rgba(223,241,247,.35)}
-.btn:disabled{opacity:.4;cursor:default}
 svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tools{display:flex;align-items:center;gap:4px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--bg);overflow-x:auto}
 .tool{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;min-height:52px;padding:4px 8px;border-radius:10px;border:0;background:transparent;color:var(--ink);cursor:pointer;font-size:12px;flex:none}
 .tool:hover{background:var(--side)}
 .tool[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tool.big{min-width:96px;font-weight:600}
 .sep{width:1px;align-self:stretch;background:var(--line);margin:4px 6px;flex:none}
-.opt{display:flex;align-items:center;gap:6px;font-size:13px;flex:none;padding:0 4px}
+#fmtbar{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);background:var(--side);overflow-x:auto;font-size:13px}
+#fmtbar label{display:flex;align-items:center;gap:6px;flex:none}
+.fmt{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;flex:none;display:grid;place-items:center;padding:0 8px}
+.fmt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fmt svg{width:18px;height:18px}
 .sw{width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0;flex:none}
 .sw[aria-pressed=true]{box-shadow:0 0 0 2px var(--acc)}
+#colors{display:flex;gap:6px;flex:none}
 select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 8px;font-size:16px}
+#hint{margin-left:auto;opacity:.8;white-space:nowrap;padding-left:12px}
 #zoomv{width:48px;text-align:center;font-size:13px;flex:none}
 main{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
 #side{background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:12px}
@@ -56,7 +62,8 @@ main{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:0}
 .page .no{position:absolute;left:-2px;top:-22px;font-size:12px;opacity:.7}
 body[data-tool=pen] .ov,body[data-tool=rect] .ov,body[data-tool=mark] .ov,body[data-tool=white] .ov{cursor:crosshair}
 body[data-tool=text] .ov{cursor:text}
-.ed{position:absolute;z-index:5;border:1.5px dashed var(--acc);background:rgba(255,255,255,.9);color:#000;font-family:Inter,sans-serif;line-height:1.2;padding:0;margin:0;resize:none;overflow:hidden;outline:none;min-width:60px;white-space:pre}
+.ed{position:absolute;z-index:5;border:0;outline:1.5px dashed var(--acc);outline-offset:2px;background:transparent;color:#000;padding:0;margin:0;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:break-word}
+.tew{position:absolute;z-index:5;transform-origin:0 0;width:0;height:0}
 #drop{position:absolute;inset:0;display:none;place-items:center;background:rgba(255,46,126,.15);border:3px dashed var(--acc);font:500 24px 'Space Grotesk',Inter,sans-serif;z-index:20;pointer-events:none}
 body.dragging #drop{display:grid}
 #empty{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:24px}
@@ -69,7 +76,7 @@ body.none #empty{display:grid}
 #toast.show{opacity:1}
 #busy{position:fixed;inset:0;background:rgba(6,34,46,.45);display:none;place-items:center;z-index:60;color:#fff;font:500 20px 'Space Grotesk',Inter,sans-serif}
 #busy.show{display:grid}
-dialog{border:0;border-radius:14px;padding:20px;background:var(--bg);color:var(--ink);max-width:min(560px,94vw);width:100%}
+dialog{border:0;border-radius:14px;padding:20px;background:var(--bg);color:var(--ink);max-width:min(600px,94vw);width:100%}
 dialog::backdrop{background:rgba(6,34,46,.55)}
 dialog h3{margin:0 0 6px;font:500 22px 'Space Grotesk',Inter,sans-serif}
 #sig{display:block;width:100%;height:200px;background:#fff;border-radius:8px;touch-action:none;cursor:crosshair;margin:10px 0}
@@ -80,18 +87,21 @@ dialog ul{padding-left:20px;margin:8px 0 14px}
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
  #side{border-right:0;border-bottom:1px solid var(--line);display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:8px}
  #side p{display:none}
- .th{width:76px;margin:0;flex:none}
+ #thumbs{display:flex;gap:12px}
+ .th{width:64px;margin:0;flex:none}
+ #view{min-height:0}
  .th .row{flex-direction:column;align-items:stretch}
  .th .acts button{width:24px;height:28px}
- #fname{display:none}
+ #fname,#hint{display:none}
  .btn .lbl{display:none}
 }
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 <script src="vendor/pdf.min.js"></script>
 <script src="vendor/pdf-lib.min.js"></script>
+<script src="vendor/fontkit.umd.min.js"></script>
 </head>
-<body class="none" data-tool="select">
+<body class="none" data-tool="edtext">
 <header>
  <h1>PDF <b>редактор</b></h1>
  <span id="fname"></span>
@@ -102,17 +112,15 @@ dialog ul{padding-left:20px;margin:8px 0 14px}
  <button class="btn main" id="bSave" title="Сохранить готовый PDF"><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Сохранить PDF</button>
 </header>
 <div id="tools">
- <button class="tool" data-t="select" aria-pressed="true" title="Выбрать и двигать (V)"><svg viewBox="0 0 24 24"><path d="m5 3 14 8-6 2-2 6z"/></svg>Выбор</button>
- <button class="tool" data-t="text" title="Текст (T)"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Текст</button>
+ <button class="tool big" data-t="edtext" aria-pressed="true" title="Править текст документа (E)"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/><path d="M14 20h6"/></svg>Править текст</button>
+ <button class="tool" data-t="select" title="Выбрать и двигать (V)"><svg viewBox="0 0 24 24"><path d="m5 3 14 8-6 2-2 6z"/></svg>Выбор</button>
+ <button class="tool" data-t="text" title="Добавить новый текст (T)"><svg viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg>Новый текст</button>
  <button class="tool" data-t="pen" title="Карандаш (P)"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg>Рисовать</button>
  <button class="tool" data-t="mark" title="Маркер-выделение (H)"><svg viewBox="0 0 24 24"><path d="M3 20h8M9 16l-2-2 8-8 4 4-8 8z"/></svg>Маркер</button>
  <button class="tool" data-t="rect" title="Рамка (R)"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1"/></svg>Рамка</button>
  <button class="tool" data-t="white" title="Закрасить белым (W)"><svg viewBox="0 0 24 24"><path d="M7 21h10M5 14l7-10 7 10z"/></svg>Замазка</button>
  <button class="tool" id="bImg" title="Вставить картинку"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 16-5-5-9 8"/></svg>Картинка</button>
  <button class="tool" id="bSig" title="Нарисовать подпись"><svg viewBox="0 0 24 24"><path d="M3 17c3-6 5-10 6-9s-3 9-1 9 4-6 5-5-1 5 1 5 3-2 4-3M3 21h18"/></svg>Подпись</button>
- <span class="sep"></span>
- <span class="opt" id="colors"></span>
- <label class="opt">Размер <select id="size"><option>10</option><option>12</option><option selected>14</option><option>18</option><option>24</option><option>32</option><option>48</option></select></label>
  <span class="sep"></span>
  <button class="tool" id="bUndo" title="Отменить (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Отменить</button>
  <button class="tool" id="bDel" title="Удалить выбранное (Delete)"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Удалить</button>
@@ -121,6 +129,20 @@ dialog ul{padding-left:20px;margin:8px 0 14px}
  <button class="tool" id="bZo" title="Уменьшить"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M20 20l-4-4"/></svg>Мельче</button>
  <span id="zoomv">100%</span>
  <button class="tool" id="bZi" title="Увеличить"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M11 8v6M20 20l-4-4"/></svg>Крупнее</button>
+</div>
+<div id="fmtbar">
+ <label>Шрифт <select id="fam"><option value="sans">Arial</option><option value="serif">Times New Roman</option><option value="cal">Calibri</option><option value="mono">Courier</option></select></label>
+ <label>Размер <select id="size"><option>8</option><option>9</option><option>10</option><option>10.5</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>48</option></select></label>
+ <button class="fmt" id="fB" title="Жирный" aria-pressed="false"><b>Ж</b></button>
+ <button class="fmt" id="fI" title="Курсив" aria-pressed="false"><i>К</i></button>
+ <span class="sep"></span>
+ <button class="fmt" data-al="left" title="По левому краю" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg></button>
+ <button class="fmt" data-al="center" title="По центру" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></svg></button>
+ <button class="fmt" data-al="right" title="По правому краю" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></svg></button>
+ <button class="fmt" data-al="justify" title="По ширине" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg></button>
+ <span class="sep"></span>
+ <span id="colors"></span>
+ <span id="hint">Нажмите на любой абзац документа, чтобы исправить его</span>
 </div>
 <div id="note">Сейчас открыт пример. Нажмите «Открыть», чтобы загрузить свой PDF, или просто перетащите файл в окно.</div>
 <main>
@@ -146,14 +168,17 @@ dialog ul{padding-left:20px;margin:8px 0 14px}
  <h3>Как пользоваться</h3>
  <ul>
   <li><b>Открыть</b> — выбрать PDF файл на компьютере (или перетащить его в окно).</li>
-  <li><b>Текст</b> — нажмите на страницу и печатайте. Чтобы закончить, нажмите в любом другом месте.</li>
-  <li><b>Рисовать, Маркер, Рамка, Замазка</b> — зажмите кнопку мыши и тяните. «Замазка» скрывает ненужное белым прямоугольником.</li>
+  <li><b>Править текст</b> — нажмите на любой абзац или строку документа: текст станет редактируемым, как в Word. Печатайте, стирайте, Enter — новый абзац. Закончить — нажать в любом другом месте или Esc.</li>
+  <li>Пока текст редактируется, кнопками сверху можно сменить шрифт, размер, жирность, курсив, выравнивание и цвет.</li>
+  <li>Передумали — инструментом «Выбор» нажмите на исправленный абзац и «Удалить»: вернётся исходный текст.</li>
+  <li><b>Новый текст</b> — дописать текст в любое пустое место страницы.</li>
+  <li><b>Рисовать, Маркер, Рамка, Замазка</b> — зажмите кнопку мыши и тяните.</li>
   <li><b>Картинка</b> и <b>Подпись</b> появятся на текущей странице — передвиньте их инструментом «Выбор». Размер меняется за розовый уголок.</li>
-  <li><b>Выбор</b> — нажмите на добавленный элемент, чтобы передвинуть или удалить. Двойной щелчок по тексту — исправить его.</li>
   <li>Страницы слева: стрелки меняют порядок, круговая стрелка поворачивает, корзина удаляет.</li>
   <li><b>Добавить PDF</b> — приклеить страницы другого файла в конец (объединение).</li>
   <li><b>Сохранить PDF</b> — получить готовый файл. Исходный файл при этом не меняется.</li>
  </ul>
+ <p>Править можно только PDF с настоящим текстом (созданные из Word и других программ). Сканы — это картинки, в них текст можно только закрыть «Замазкой» и написать поверх.</p>
  <div class="drow"><button class="btn main" id="helpOk">Понятно</button></div>
 </dialog>
 <script>
@@ -161,20 +186,37 @@ dialog ul{padding-left:20px;margin:8px 0 14px}
 const $=id=>document.getElementById(id);
 const PL=window.PDFLib, PJ=window.pdfjsLib;
 if(PJ)PJ.GlobalWorkerOptions.workerSrc='vendor/pdf.worker.min.js';
-const COLORS=['#111111','#d6202f','#1f5fd6','#178a3d','#ff2e7e','#f5c400'];
-let srcs=[],pages=[],zoom=1,tool='select',color=COLORS[0],sel=null,hist=[],nid=1,fileName='document.pdf',cur=0;
-const imgCache={};
+const COLORS=['#000000','#d6202f','#1f5fd6','#178a3d','#ff2e7e','#f5c400'];
+let srcs=[],pages=[],zoom=1,tool='edtext',color=COLORS[0],sel=null,hist=[],nid=1,fileName='document.pdf',cur=0,hov=null;
+const imgCache={},fontBytes={};
 const dpr=()=>Math.min(window.devicePixelRatio||1,2);
 const toastEl=$('toast');let tt;
-function toast(m){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+function toast(m,ms){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('show'),ms||2800)}
 function busy(on,m){$('busy').textContent=m||'Подождите…';$('busy').classList.toggle('show',on)}
 const tot=p=>(p.base+p.rot)%360;
 const dsz=p=>tot(p)%180?[p.h0,p.w0]:[p.w0,p.h0];
-function getImg(src){if(!imgCache[src]){const i=new Image();i.onload=()=>{redrawAll()};i.src=src;imgCache[src]=i}return imgCache[src]}
+function getImg(src){if(!imgCache[src]){const i=new Image();i.onload=()=>redrawAll();i.src=src;imgCache[src]=i}return imgCache[src]}
+const isTxt=a=>a.t==='text'||a.t==='edit';
+
+/* ---------- fonts (Liberation = metric twins of Arial / Times / Courier, Carlito = Calibri) ---------- */
+let fontsP=null;
+function needFonts(){
+  if(fontsP)return fontsP;
+  fontsP=new Promise((res,rej)=>{if(window.PDFED_FONTS)return res();const s=document.createElement('script');s.src='vendor/fonts-text.js';s.onload=res;s.onerror=()=>rej(new Error('fonts'));document.head.appendChild(s)})
+  .then(async()=>{const F=window.PDFED_FONTS,list=[];
+    for(const k in F){const bin=Uint8Array.from(atob(F[k]),c=>c.charCodeAt(0));fontBytes[k]=bin;const[f,st]=k.split('-');
+      const ff=new FontFace('PE-'+f,bin.slice(0),{weight:st.includes('b')?'700':'400',style:st.includes('i')?'italic':'normal'});document.fonts.add(ff);list.push(ff.load())}
+    await Promise.all(list);delete window.PDFED_FONTS;
+    pages.forEach(p=>p.a.forEach(relayout));redrawAll()});
+  fontsP.catch(()=>{fontsP=null});
+  return fontsP;
+}
+const fkey=a=>(a.fam||'sans')+'-'+(a.b&&a.i?'bi':a.b?'b':a.i?'i':'r');
+const cssFont=(a,sz)=>`${a.i?'italic ':''}${a.b?'700 ':''}${sz||a.size}px "PE-${a.fam||'sans'}", ${a.fam==='serif'?'"Times New Roman", serif':a.fam==='mono'?'"Courier New", monospace':'Arial, sans-serif'}`;
 
 /* ---------- history ---------- */
-function snap(){hist.push(JSON.stringify(pages));if(hist.length>60)hist.shift()}
-function undo(){if(!hist.length)return toast('Отменять больше нечего');pages=JSON.parse(hist.pop());sel=null;rebuild()}
+function snap(){hist.push(JSON.stringify(pages));if(hist.length>80)hist.shift()}
+function undo(){commitEdit();if(!hist.length)return toast('Отменять больше нечего');pages=JSON.parse(hist.pop());sel=null;rebuild()}
 
 /* ---------- loading ---------- */
 async function loadBytes(bytes){
@@ -186,7 +228,7 @@ async function loadBytes(bytes){
 async function openFiles(files,append){
   if(!files.length)return;
   if(!PJ||!PL)return toast('Не загрузились нужные модули. Проверьте, что папка vendor лежит рядом с index.html.');
-  busy(true,'Открываю файл…');
+  commitEdit();busy(true,'Открываю файл…');
   const keep={srcs,pages,hist};
   if(!append)srcs=[];
   try{
@@ -197,18 +239,137 @@ async function openFiles(files,append){
     }
     if(!list.length){srcs=keep.srcs;return}
     if(append){snap();pages.push(...list);toast('Добавлено страниц: '+list.length)}
-    else{pages=list;hist=[];fileName=files[0].name;$('note').classList.remove('show');cur=0;$('view').scrollTop=0}
+    else{pages=list;hist=[];fileName=files[0].name;$('note').classList.remove('show');cur=0;$('view').scrollTop=0;tcache.clear();fitZoom()}
     sel=null;rebuild();
+    if(tool==='edtext')scanAll();
   }catch(e){console.error(e);srcs=keep.srcs;pages=keep.pages;hist=keep.hist;toast(/password/i.test(e&&e.name+e.message)?'Файл защищён паролем — такой открыть не получится':'Не удалось открыть файл: он повреждён или это не PDF')}
   finally{busy(false)}
 }
 
-/* ---------- drawing annotations ---------- */
-function textBox(a,ctx){ctx.font=`${a.size}px Inter, Arial, sans-serif`;const ls=a.text.split('\n');let w=0;for(const l of ls)w=Math.max(w,ctx.measureText(l).width);return{w:Math.max(w,4),h:ls.length*a.size*1.2}}
+/* ---------- finding the text of the document (lines and paragraphs) ---------- */
+const tcache=new Map(),tres=new Map();
+const tkey=p=>p.src+':'+p.idx+':'+tot(p);
+function getBlocks(p){
+  if(p.src<0)return Promise.resolve([]);
+  const k=tkey(p);if(tcache.has(k))return tcache.get(k);
+  const pr=(async()=>{
+    const pg=await srcs[p.src].pdf.getPage(p.idx+1);const vp=pg.getViewport({scale:1,rotation:tot(p)});
+    try{await pg.getOperatorList()}catch(e){}
+    const tc=await pg.getTextContent();const items=[];
+    for(const it of tc.items){
+      if(!it.str||!it.str.trim())continue;const m=PJ.Util.transform(vp.transform,it.transform);const size=Math.hypot(m[2],m[3]);
+      if(size<2||Math.abs(m[1])>size*.05||m[0]<=0)continue;
+      let nm='',fo=null;try{fo=pg.commonObjs.get(it.fontName);nm=(fo&&fo.name||'').replace(/^[A-Z]{6}\+/,'')}catch(e){}
+      const st=tc.styles[it.fontName]||{};
+      const fam=/calibri|carlito/i.test(nm)?'cal':(/courier|mono|consol/i.test(nm)||st.fontFamily==='monospace')?'mono':((/times|serif|roman|georgia|cambria|garamond|minion|book/i.test(nm)&&!/sans/i.test(nm))||(!nm&&st.fontFamily==='serif'))?'serif':'sans';
+      items.push({x:m[4],y:m[5],w:it.width,size,s:it.str,fam,b:!!(fo&&(fo.bold||fo.black))||/bold|black|heavy|semibold|demi/i.test(nm),i:!!(fo&&fo.italic)||/italic|oblique/i.test(nm)});
+    }
+    const bl=groupBlocks(groupLines(items));tres.set(k,bl);return bl;
+  })();
+  pr.catch(e=>console.warn(e));tcache.set(k,pr);return pr;
+}
+function groupLines(items){
+  items.sort((a,b)=>a.y-b.y||a.x-b.x);const rows=[];
+  for(const it of items){let f=null;for(let k=rows.length-1;k>=0&&k>=rows.length-4;k--)if(Math.abs(rows[k].y-it.y)<Math.max(rows[k].size,it.size)*.35){f=rows[k];break}
+    if(f){f.items.push(it);f.size=Math.max(f.size,it.size)}else rows.push({y:it.y,size:it.size,items:[it]})}
+  const lines=[];
+  for(const r of rows){r.items.sort((a,b)=>a.x-b.x);let c=null;
+    for(const it of r.items){
+      if(c){const gap=it.x-(c.x+c.w);if(gap>Math.max(c.size,it.size)*1.5||gap<-c.size*2){lines.push(c);c=null}}
+      if(!c){c={x:it.x,y:r.y,w:it.w,s:it.s,fi:it,size:it.size,big:it.s.trim().length};continue}
+      const gap=it.x-(c.x+c.w);
+      if(gap>it.size*.15&&!/\s$/.test(c.s)&&!/^\s/.test(it.s))c.s+=' ';
+      c.s+=it.s;c.w=Math.max(c.w,it.x+it.w-c.x);c.size=Math.max(c.size,it.size);if(it.s.trim().length>c.big){c.big=it.s.trim().length;c.fi=it}
+    }
+    if(c)lines.push(c)}
+  return lines.filter(l=>l.s.trim()).map(l=>{const lead=l.s.length-l.s.trimStart().length;return{x:l.x,y:l.y,w:l.w,s:l.s.trim(),size:l.fi.size,fam:l.fi.fam,b:l.fi.b,i:l.fi.i,lead}});
+}
+function groupBlocks(lines){
+  lines.sort((a,b)=>a.y-b.y||a.x-b.x);const blocks=[];
+  for(const l of lines){
+    let tgt=null;
+    for(let k=blocks.length-1;k>=0;k--){const b=blocks[k],L=b.lines[b.lines.length-1],dy=l.y-L.y;
+      if(dy<L.size*.9||dy>L.size*1.8)continue;
+      if(b.lines.length>1&&Math.abs(dy-b.lh)>L.size*.25)continue;
+      if(Math.abs(l.size-L.size)>.6||l.fam!==L.fam||l.b!==L.b)continue;
+      if(!(l.x<b.x+b.w&&l.x+l.w>b.x))continue;
+      if(Math.abs(l.x-b.x)>l.size*4&&Math.abs((l.x+l.w/2)-(b.x+b.w/2))>l.size)continue;
+      tgt=b;break}
+    if(tgt){if(tgt.lines.length===1)tgt.lh=l.y-tgt.lines[0].y;tgt.lines.push(l);const r=Math.max(tgt.x+tgt.w,l.x+l.w);tgt.x=Math.min(tgt.x,l.x);tgt.w=r-tgt.x}
+    else blocks.push({x:l.x,w:l.w,lines:[l],lh:0});
+  }
+  return blocks.map(b=>{
+    const ls=b.lines,L0=ls[0],size=L0.size;
+    const top=Math.min(...ls.map(l=>l.y-l.size*.95)),bottom=Math.max(...ls.map(l=>l.y+l.size*.28));
+    const lh=ls.length>1?(ls[ls.length-1].y-L0.y)/(ls.length-1):size*1.15;
+    const eq=(a,t)=>Math.max(...a)-Math.min(...a)<=t;
+    const rest=ls.length>1?ls.slice(1):ls,lefts=rest.map(l=>l.x),rights=ls.map(l=>l.x+l.w);
+    let al='left';
+    if(ls.length>1){if(eq(lefts,1.5))al=ls.length>2&&eq(rights.slice(0,-1),1.5)?'justify':'left';else if(eq(ls.map(l=>l.x+l.w/2),2))al='center';else if(eq(rights,1.5))al='right'}
+    const left=ls.length>1&&al!=='center'&&al!=='right'?Math.min(...lefts):b.x;
+    const ind=ls.length>1&&(al==='left'||al==='justify')&&L0.x-left>size*.5&&L0.x-left<size*8?L0.x-left:0;
+    let text='';ls.forEach((l,i)=>{if(!i)text=l.s;else if(/[a-zа-яё]-$/i.test(text)&&/^[a-zа-яё]/.test(l.s))text=text.slice(0,-1)+l.s;else text+=' '+l.s});
+    return{x:Math.min(left,b.x),y:top,w:b.x+b.w-Math.min(left,b.x),h:bottom-top,base:L0.y,size,lh,al,ind,fam:L0.fam,b:L0.b,i:L0.i,n:ls.length,text:text.replace(/ {2,}/g,' '),key:Math.round(b.x)+':'+Math.round(top)};
+  });
+}
+function scanAll(){(async()=>{for(const p of pages){if(p.src<0)continue;await getBlocks(p).catch(()=>{});if(tool==='edtext')redrawOv(p,true)}})()}
+
+/* ---------- colours of the original text and its background ---------- */
+function sampleColors(el,b,W){
+  const cv=el.querySelector('.base');const out={c:'#000000',bg:'#ffffff'};
+  if(!cv||!cv.width)return out;const s=cv.width/W;
+  const x=Math.max(0,Math.floor((b.x-2)*s)),y=Math.max(0,Math.floor((b.y-2)*s)),w=Math.min(cv.width-x,Math.ceil((b.w+4)*s)),h=Math.min(cv.height-y,Math.ceil((b.h+4)*s));
+  if(w<2||h<2)return out;
+  let d;try{d=cv.getContext('2d').getImageData(x,y,w,h).data}catch(e){return out}
+  const q=(r,g,bb)=>(r>>4)<<8|(g>>4)<<4|(bb>>4),cnt=new Map(),sum=new Map();
+  const add=(m,k,i)=>{m.set(k,(m.get(k)||0)+1);const s2=sum.get(k)||[0,0,0];s2[0]+=d[i];s2[1]+=d[i+1];s2[2]+=d[i+2];sum.set(k,s2)};
+  for(let i=0;i<w;i++)for(const j of[0,h-1]){const o=(j*w+i)*4;add(cnt,q(d[o],d[o+1],d[o+2]),o)}
+  for(let j=0;j<h;j++)for(const i of[0,w-1]){const o=(j*w+i)*4;add(cnt,q(d[o],d[o+1],d[o+2]),o)}
+  const best=m=>{let k=null,n=0;for(const[kk,v]of m)if(v>n){n=v;k=kk}return k};
+  const hex=(k,n)=>{const s2=sum.get(k);return'#'+s2.map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('')};
+  const bk=best(cnt);const bgc=hex(bk,cnt.get(bk));out.bg=bgc;
+  const br=parseInt(bgc.slice(1,3),16),bgg=parseInt(bgc.slice(3,5),16),bb2=parseInt(bgc.slice(5,7),16);
+  const dist=o=>Math.abs(d[o]-br)+Math.abs(d[o+1]-bgg)+Math.abs(d[o+2]-bb2);let D=0;
+  for(let o=0;o<d.length;o+=4)D=Math.max(D,dist(o));
+  if(D>120){let n=0,r=0,g=0,b3=0;for(let o=0;o<d.length;o+=4)if(dist(o)>=D*.85){n++;r+=d[o];g+=d[o+1];b3+=d[o+2]}
+    const c3=[r,g,b3].map(v=>Math.round(v/n));if(Math.max(...c3)-Math.min(...c3)<40&&Math.max(...c3)<90)c3.fill(Math.max(...c3)<45?0:Math.min(...c3));out.c='#'+c3.map(v=>v.toString(16).padStart(2,'0')).join('')}
+  return out;
+}
+
+/* ---------- layout of edited paragraphs ---------- */
 const mctx=document.createElement('canvas').getContext('2d');
+function L2D(a,lx,ly){const r=(a.rr||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[a.x+lx*c-ly*s,a.y+lx*s+ly*c]}
+function relayout(a){
+  if(a.t!=='edit')return;mctx.font=cssFont(a);const m=s=>mctx.measureText(s).width;const out=[];
+  for(const para of a.text.split('\n')){
+    const ws=para.split(/ +/);let line='',first=true;
+    const lim=()=>a.ww-(first&&(a.al==='left'||a.al==='justify')?a.ind||0:0)+.5;
+    for(let w of ws){
+      if(!w&&line)continue;
+      const t=line?line+' '+w:w;if(m(t)<=lim()){line=t;continue}
+      if(line){out.push({s:line,end:false});first=false;line=''}
+      while(w.length>1&&m(w)>lim()){let n=w.length;while(n>1&&m(w.slice(0,n))>lim())n--;out.push({s:w.slice(0,n),end:false});first=false;w=w.slice(n)}
+      line=w}
+    out.push({s:line,end:true})}
+  a.lines=out;
+}
+function layoutLines(a,draw,measure){
+  (a.lines||[]).forEach((ln,k)=>{
+    const y=a.base+k*a.lh,first=k===0||a.lines[k-1].end,ind=first&&(a.al==='left'||a.al==='justify')?a.ind||0:0,W=a.ww-ind;
+    if(!ln.s)return;const lw=measure(ln.s);let x=a.pad+ind;
+    if(a.al==='center')x=a.pad+(W-lw)/2;else if(a.al==='right')x=a.pad+W-lw;
+    else if(a.al==='justify'&&!ln.end&&/ /.test(ln.s)){const ws=ln.s.split(/ +/).filter(Boolean),tw=ws.reduce((t,w)=>t+measure(w),0),g=(W-tw)/(ws.length-1);
+      if(g>0&&g<a.size*1.5){let cx=x;for(const w of ws){draw(w,cx,y);cx+=measure(w)+g}return}}
+    draw(ln.s,x,y)});
+}
+const editExt=a=>[Math.max(a.cw,a.pad+a.ww),Math.max(a.ch,a.base+((a.lines||[]).length-1)*a.lh+a.size*.3)];
+
+/* ---------- drawing annotations ---------- */
+function textBox(a){mctx.font=cssFont(a);const ls=a.text.split('\n');let w=0;for(const l of ls)w=Math.max(w,mctx.measureText(l).width);return{w:Math.max(w,4),h:ls.length*a.size*1.2}}
 function bbox(a){
   if(a.t==='pen'){let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;for(const[x,y]of a.p){x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x);y2=Math.max(y2,y)}const r=a.w/2+2;return{x:x1-r,y:y1-r,w:x2-x1+2*r,h:y2-y1+2*r}}
-  if(a.t==='text'){const b=textBox(a,mctx);return{x:a.x,y:a.y,w:b.w,h:b.h}}
+  if(a.t==='text'){const b=textBox(a);return{x:a.x,y:a.y,w:b.w,h:b.h}}
+  if(a.t==='edit'){const[w,h]=editExt(a);const ps=[[0,0],[w,0],[0,h],[w,h]].map(([u,v])=>L2D(a,u,v));const xs=ps.map(p=>p[0]),ys=ps.map(p=>p[1]);return{x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)}}
   return{x:a.x,y:a.y,w:a.w,h:a.h};
 }
 function drawA(ctx,a){
@@ -217,15 +378,27 @@ function drawA(ctx,a){
   else if(a.t==='rect'){ctx.strokeStyle=a.c;ctx.lineWidth=a.lw;ctx.strokeRect(a.x,a.y,a.w,a.h)}
   else if(a.t==='mark'){ctx.globalAlpha=.35;ctx.fillStyle=a.c;ctx.fillRect(a.x,a.y,a.w,a.h)}
   else if(a.t==='white'){ctx.fillStyle='#fff';ctx.fillRect(a.x,a.y,a.w,a.h)}
-  else if(a.t==='text'){ctx.fillStyle=a.c;ctx.font=`${a.size}px Inter, Arial, sans-serif`;ctx.textBaseline='top';a.text.split('\n').forEach((l,i)=>ctx.fillText(l,a.x,a.y+i*a.size*1.2+a.size*.1))}
+  else if(a.t==='text'){ctx.fillStyle=a.c;ctx.font=cssFont(a);ctx.textBaseline='alphabetic';a.text.split('\n').forEach((l,i)=>ctx.fillText(l,a.x,a.y+a.size*.945+i*a.size*1.2))}
   else if(a.t==='img'){const im=getImg(a.src);if(im.complete&&im.naturalWidth)ctx.drawImage(im,a.x,a.y,a.w,a.h)}
+  else if(a.t==='edit'){ctx.translate(a.x,a.y);ctx.rotate((a.rr||0)*Math.PI/180);ctx.fillStyle=a.bg;ctx.fillRect(0,0,a.cw,a.ch);
+    if(!a._ed){ctx.fillStyle=a.c;ctx.font=cssFont(a);ctx.textBaseline='alphabetic';layoutLines(a,(s,x,y)=>ctx.fillText(s,x,y),s=>ctx.measureText(s).width)}}
   ctx.restore();
 }
-function drawOverlay(p,cv,s,withSel){
+function drawOverlay(p,cv,s,ui,filter){
   const ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.setTransform(s,0,0,s,0,0);
-  p.a.forEach(a=>drawA(ctx,a));
-  if(withSel&&sel&&sel.pid===p.id&&p.a[sel.i]){
-    const b=bbox(p.a[sel.i]);ctx.strokeStyle='#ff2e7e';ctx.lineWidth=1.5/s*dpr();ctx.setLineDash([5/s*dpr(),4/s*dpr()]);ctx.strokeRect(b.x-3,b.y-3,b.w+6,b.h+6);ctx.setLineDash([]);
+  p.a.forEach(a=>{if(!filter||filter(a))drawA(ctx,a)});
+  if(!ui)return;
+  const px=1/s*dpr();
+  if(tool==='edtext'&&!ed){
+    const bl=tres.get(tkey(p))||[],done=new Set(p.a.filter(a=>a.t==='edit').map(a=>a.bk));
+    bl.forEach((b,i)=>{if(done.has(b.key))return;const on=hov&&hov.pid===p.id&&hov.i===i;
+      ctx.strokeStyle=on?'rgba(31,95,214,.9)':'rgba(31,95,214,.28)';ctx.lineWidth=(on?1.5:1)*px;ctx.setLineDash(on?[]:[3*px,3*px]);
+      if(on){ctx.fillStyle='rgba(31,95,214,.07)';ctx.fillRect(b.x-2,b.y-2,b.w+4,b.h+4)}ctx.strokeRect(b.x-2,b.y-2,b.w+4,b.h+4)});
+    ctx.setLineDash([]);
+    p.a.forEach((a,i)=>{if(a.t!=='edit')return;const on=hov&&hov.pid===p.id&&hov.e===i;if(!on)return;const b=bbox(a);ctx.strokeStyle='rgba(31,95,214,.9)';ctx.lineWidth=1.5*px;ctx.strokeRect(b.x-2,b.y-2,b.w+4,b.h+4)});
+  }
+  if(sel&&sel.pid===p.id&&p.a[sel.i]){
+    const b=bbox(p.a[sel.i]);ctx.strokeStyle='#ff2e7e';ctx.lineWidth=1.5*px;ctx.setLineDash([5*px,4*px]);ctx.strokeRect(b.x-3,b.y-3,b.w+6,b.h+6);ctx.setLineDash([]);
     if(['img','rect','mark','white'].includes(p.a[sel.i].t)){const h=10/zoom;ctx.fillStyle='#ff2e7e';ctx.fillRect(b.x+b.w-h/2,b.y+b.h-h/2,h,h)}
   }
 }
@@ -235,7 +408,7 @@ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)ren
 const io2=new IntersectionObserver(es=>{let best=null;for(const e of es)if(e.isIntersecting&&(!best||e.intersectionRatio>best.intersectionRatio))best=e;if(best){cur=+best.target.dataset.i;markThumb()}},{root:$('view'),threshold:[.3,.6]});
 async function renderBase(el){
   const p=pages[+el.dataset.i];if(!p||el.dataset.done==zoom+'')return;el.dataset.done=zoom+'';
-  const cv=el.querySelector('.base');await paintPage(p,cv,zoom*dpr());
+  await paintPage(p,el.querySelector('.base'),zoom*dpr());
 }
 async function paintPage(p,cv,s){
   const[w,h]=dsz(p);cv.width=Math.round(w*s);cv.height=Math.round(h*s);
@@ -261,9 +434,10 @@ function rebuild(){
   $('fname').textContent=pages.length?fileName+' · '+pages.length+' стр.':'';
   buildThumbs();
 }
+function fitZoom(){const p=pages[0];if(!p)return;const vw=$('view').clientWidth-32,[w]=dsz(p);zoom=vw<w?Math.max(.4,Math.floor(vw/w*20)/20):1}
 function pageEl(pid){const i=pages.findIndex(p=>p.id===pid);return $('pages').children[i]}
-function redrawOv(p){const el=pageEl(p.id);if(el)drawOverlay(p,el.querySelector('.ov'),zoom*dpr(),true);queueThumb(p)}
-function redrawAll(){pages.forEach(p=>{const el=pageEl(p.id);if(el)drawOverlay(p,el.querySelector('.ov'),zoom*dpr(),true)});pages.forEach(queueThumb)}
+function redrawOv(p,noThumb){const el=pageEl(p.id);if(el)drawOverlay(p,el.querySelector('.ov'),zoom*dpr(),true);if(!noThumb)queueThumb(p)}
+function redrawAll(){pages.forEach(p=>redrawOv(p))}
 
 /* ---------- thumbnails ---------- */
 const ICON={up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',rot:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>',del:'<path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/>'};
@@ -285,20 +459,21 @@ function markThumb(){[...$('thumbs').children].forEach((d,i)=>d.classList.toggle
 $('thumbs').addEventListener('click',e=>{
   const d=e.target.closest('.th');if(!d)return;const i=+d.dataset.i;const b=e.target.closest('button');
   if(!b){pageEl(pages[i].id)?.scrollIntoView({block:'start'});cur=i;markThumb();return}
-  const k=b.dataset.k;
+  commitEdit();const k=b.dataset.k;
   if(k==='up'&&i>0){snap();[pages[i-1],pages[i]]=[pages[i],pages[i-1]];cur=i-1}
   else if(k==='down'&&i<pages.length-1){snap();[pages[i+1],pages[i]]=[pages[i],pages[i+1]];cur=i+1}
   else if(k==='rot'){snap();rotatePage(pages[i])}
   else if(k==='del'){if(pages.length===1)return toast('Нельзя удалить единственную страницу');snap();pages.splice(i,1);toast('Страница удалена. «Отменить» вернёт её.')}
   else return;
-  sel=null;rebuild();
+  sel=null;rebuild();if(tool==='edtext')scanAll();
 });
 function rotatePage(p){
   const[,H]=dsz(p);
   p.a=p.a.map(a=>{a=structuredClone(a);
     if(a.t==='pen')a.p=a.p.map(([x,y])=>[H-y,x]);
+    else if(a.t==='edit'){[a.x,a.y]=[H-a.y,a.x];a.rr=((a.rr||0)+90)%360}
     else if(a.t==='text'){const b=bbox(a);const nx=H-a.y-b.h;a.y=a.x;a.x=Math.max(0,nx)}
-    else{const nx=H-(a.y+a.h);[a.w,a.h]=[a.h,a.w];a.y=a.x;a.x=nx;if(a.t==='img'){[a.w,a.h]=[a.h,a.w]}}
+    else{const nx=H-(a.y+a.h);a.y=a.x;a.x=nx;if(a.t!=='img')[a.w,a.h]=[a.h,a.w]}
     return a});
   p.rot=(p.rot+90)%360;
 }
@@ -306,84 +481,177 @@ function rotatePage(p){
 /* ---------- pointer interaction ---------- */
 let drag=null;
 function pt(e,ov){const r=ov.getBoundingClientRect();return[(e.clientX-r.left)/zoom,(e.clientY-r.top)/zoom]}
-function hit(p,x,y){for(let i=p.a.length-1;i>=0;i--){const b=bbox(p.a[i]);if(x>=b.x-4&&x<=b.x+b.w+4&&y>=b.y-4&&y<=b.y+b.h+4)return i}return -1}
+function hit(p,x,y,f){for(let i=p.a.length-1;i>=0;i--){if(f&&!f(p.a[i]))continue;const b=bbox(p.a[i]);if(x>=b.x-4&&x<=b.x+b.w+4&&y>=b.y-4&&y<=b.y+b.h+4)return i}return -1}
+function blockAt(p,x,y){const bl=tres.get(tkey(p))||[];for(let i=bl.length-1;i>=0;i--){const b=bl[i];if(x>=b.x-3&&x<=b.x+b.w+3&&y>=b.y-3&&y<=b.y+b.h+3)return i}return -1}
+const warned=new Set();
 function bindOv(ov,el){
-  ov.addEventListener('pointerdown',e=>{
-    if(e.button>0)return;commitEdit();
+  ov.addEventListener('pointerdown',async e=>{
+    if(e.button>0)return;
     const p=pages[+el.dataset.i];const[x,y]=pt(e,ov);cur=+el.dataset.i;markThumb();
-    if(tool==='text'){const i=hit(p,x,y);if(i>=0&&p.a[i].t==='text')return openEdit(p,el,i);openEdit(p,el,-1,x,y);e.preventDefault();return}
+    if(ed&&ed.p===p&&ed.kind==='edit'&&ed.a===p.a[hit(p,x,y,a=>a===ed.a)])return;
+    commitEdit();
+    if(tool==='edtext'){
+      e.preventDefault();
+      const ei=hit(p,x,y,a=>a.t==='edit');if(ei>=0)return openTE(p,el,ei);
+      if(p.src<0)return toast('На пустом листе нет текста. Используйте «Новый текст».');
+      const bl=await getBlocks(p).catch(()=>[]);const bi=blockAt(p,x,y);
+      if(bi>=0)return openTE(p,el,-1,bl[bi]);
+      if(!bl.length&&p.rot)return toast('Текст на повёрнутой странице не исправить. Поверните её обратно (круговая стрелка слева), исправьте текст, а потом поверните снова.',6000);
+      if(!bl.length){if(!warned.has(p.id)){warned.add(p.id);toast('На этой странице нет текстового слоя — похоже, это скан. Его можно только закрыть «Замазкой» и написать поверх «Новым текстом».',6000)}}
+      else toast('Нажмите прямо на строку текста, чтобы её исправить');
+      return;
+    }
+    if(tool==='text'){const i=hit(p,x,y,a=>a.t==='text');if(i>=0)return openEdit(p,el,i);openEdit(p,el,-1,x,y);e.preventDefault();return}
     ov.setPointerCapture(e.pointerId);
     if(tool==='select'){
       if(sel&&sel.pid===p.id&&p.a[sel.i]){const b=bbox(p.a[sel.i]);const h=12/zoom;if(['img','rect','mark','white'].includes(p.a[sel.i].t)&&Math.abs(x-(b.x+b.w))<h&&Math.abs(y-(b.y+b.h))<h){snap();drag={m:'size',p,x,y,o:structuredClone(p.a[sel.i])};return}}
       const i=hit(p,x,y);sel=i>=0?{pid:p.id,i}:null;
-      if(i>=0){snap();drag={m:'move',p,x,y,o:structuredClone(p.a[i]),moved:false}}
+      if(i>=0&&p.a[i].t!=='edit'){snap();drag={m:'move',p,x,y,o:structuredClone(p.a[i]),moved:false}}
+      if(i>=0&&p.a[i].t==='edit')toast('Это исправленный абзац. «Удалить» вернёт исходный текст, двойной щелчок — править дальше.');
       redrawAll();return;
     }
     snap();sel=null;const sz=+$('size').value;
     let a;
     if(tool==='pen')a={t:'pen',p:[[x,y]],c:color,w:Math.max(1.5,sz/7)};
     else if(tool==='rect')a={t:'rect',x,y,w:0,h:0,c:color,lw:Math.max(1.5,sz/7)};
-    else if(tool==='mark')a={t:'mark',x,y,w:0,h:0,c:color==='#111111'?'#f5c400':color};
+    else if(tool==='mark')a={t:'mark',x,y,w:0,h:0,c:color==='#000000'?'#f5c400':color};
     else if(tool==='white')a={t:'white',x,y,w:0,h:0};
     p.a.push(a);drag={m:'new',p,x,y,a};redrawOv(p);
   });
   ov.addEventListener('pointermove',e=>{
-    if(!drag)return;const[x,y]=pt(e,ov);const p=drag.p;
+    const p=pages[+el.dataset.i];
+    if(!drag){
+      if(tool!=='edtext'||ed||!p)return;const[x,y]=pt(e,ov);
+      const ei=hit(p,x,y,a=>a.t==='edit'),bi=ei<0?blockAt(p,x,y):-1;
+      const h=ei>=0?{pid:p.id,e:ei}:bi>=0?{pid:p.id,i:bi}:null;
+      ov.style.cursor=h?'text':'default';
+      if(JSON.stringify(h)!==JSON.stringify(hov)){const old=hov&&pages.find(q=>q.id===hov.pid);hov=h;if(old&&old!==p)redrawOv(old,true);redrawOv(p,true)}
+      return;
+    }
+    const[x,y]=pt(e,ov);const q=drag.p;
     if(drag.m==='new'){const a=drag.a;if(a.t==='pen')a.p.push([x,y]);else{a.x=Math.min(x,drag.x);a.y=Math.min(y,drag.y);a.w=Math.abs(x-drag.x);a.h=Math.abs(y-drag.y)}}
-    else if(drag.m==='move'){const a=p.a[sel.i],o=drag.o,dx=x-drag.x,dy=y-drag.y;if(Math.abs(dx)+Math.abs(dy)>1)drag.moved=true;if(a.t==='pen')a.p=o.p.map(([px,py])=>[px+dx,py+dy]);else{a.x=o.x+dx;a.y=o.y+dy}}
-    else if(drag.m==='size'){const a=p.a[sel.i],o=drag.o;let w=Math.max(8,o.w+x-drag.x),h=Math.max(8,o.h+y-drag.y);if(a.t==='img')h=w*o.h/o.w;a.w=w;a.h=h}
-    redrawOv(p);
+    else if(drag.m==='move'){const a=q.a[sel.i],o=drag.o,dx=x-drag.x,dy=y-drag.y;if(Math.abs(dx)+Math.abs(dy)>1)drag.moved=true;if(a.t==='pen')a.p=o.p.map(([px,py])=>[px+dx,py+dy]);else{a.x=o.x+dx;a.y=o.y+dy}}
+    else if(drag.m==='size'){const a=q.a[sel.i],o=drag.o;let w=Math.max(8,o.w+x-drag.x),h=Math.max(8,o.h+y-drag.y);if(a.t==='img')h=w*o.h/o.w;a.w=w;a.h=h}
+    redrawOv(q);
   });
+  ov.addEventListener('pointerleave',()=>{if(hov){const p=pages.find(q=>q.id===hov.pid);hov=null;if(p)redrawOv(p,true)}});
   const end=()=>{if(!drag)return;const d=drag;drag=null;
     if(d.m==='new'&&d.a.t!=='pen'&&(d.a.w<3||d.a.h<3)){d.p.a.pop();hist.pop()}
     if(d.m==='move'&&!d.moved)hist.pop();
     redrawOv(d.p)};
   ov.addEventListener('pointerup',end);ov.addEventListener('pointercancel',end);
-  ov.addEventListener('dblclick',e=>{const p=pages[+el.dataset.i];const[x,y]=pt(e,ov);const i=hit(p,x,y);if(i>=0&&p.a[i].t==='text')openEdit(p,el,i)});
+  ov.addEventListener('dblclick',e=>{const p=pages[+el.dataset.i];const[x,y]=pt(e,ov);const i=hit(p,x,y,isTxt);if(i<0)return;if(p.a[i].t==='text')openEdit(p,el,i);else openTE(p,el,i)});
 }
 
-/* ---------- text editing ---------- */
+/* ---------- editing an existing paragraph of the document ---------- */
 let ed=null;
-function openEdit(p,el,i,x,y){
+async function openTE(p,el,i,blk){
   commitEdit();
-  const a=i>=0?p.a[i]:{t:'text',x,y:y-(+$('size').value)*.6,text:'',size:+$('size').value,c:color};
-  const ta=document.createElement('textarea');ta.className='ed';ta.spellcheck=false;ta.value=a.text;
-  const fit=()=>{ta.style.fontSize=a.size*zoom+'px';ta.style.left=a.x*zoom+'px';ta.style.top=a.y*zoom+'px';ta.style.color=a.c;ta.style.width='10px';ta.style.height='10px';ta.style.width=ta.scrollWidth+12+'px';ta.style.height=ta.scrollHeight+'px'};
-  el.appendChild(ta);ed={p,i,a,ta};
-  if(i>=0){p.a[i]._hide=true;const keep=p.a.splice(i,1)[0];ed.removed=keep;redrawOv(p)}
-  ta.addEventListener('input',fit);
+  try{await needFonts()}catch(e){return toast('Не загрузились шрифты (vendor/fonts-text.js). Проверьте, что папка vendor на месте.')}
+  const pre=JSON.stringify(pages);let a;
+  if(i>=0)a=p.a[i];
+  else{
+    const[W]=dsz(p);const pad=blk.size*.12;const col=sampleColors(el,blk,W);
+    // a single line grows the way Word would: centred both ways, right-aligned to the left, otherwise up to the page edge
+    let ox=0,ww=blk.w,al=blk.al,cw=blk.w+2*pad;
+    if(blk.n===1){const c=blk.x+blk.w/2;
+      if(Math.abs(c-W/2)<4&&blk.x>60){al='center';ox=Math.min(blk.x-36,150);ww=blk.w+2*ox;cw+=2*ox}
+      else if(blk.x>W*.5){al='right';ox=Math.min(blk.x-W*.5,200);ww=blk.w+ox;cw+=ox}
+      else ww=Math.max(blk.w,W-36-blk.x)}
+    a={t:'edit',bk:blk.key,x:blk.x-pad-ox,y:blk.y-pad,rr:0,cw,ch:blk.h+2*pad,pad,ind:blk.ind,ww,base:blk.base-(blk.y-pad),lh:blk.lh,size:Math.round(blk.size*10)/10,fam:blk.fam,b:blk.b,i:blk.i,al,c:col.c,bg:col.bg,text:blk.text,orig:blk.text};
+    relayout(a);p.a.push(a);i=p.a.length-1;
+  }
+  a._ed=true;sel=null;hov=null;redrawOv(p,true);
+  const wrap=document.createElement('div');wrap.className='tew';
+  const ta=document.createElement('textarea');ta.className='ed';ta.spellcheck=true;ta.lang='ru';ta.value=a.text;
+  wrap.appendChild(ta);el.appendChild(wrap);
+  ed={kind:'edit',p,i,a,ta,wrap,pre,isNew:!!blk,a0:JSON.stringify({...a,_ed:undefined})};
+  styleTE();showFmt(a);
+  ta.addEventListener('input',()=>{a.text=ta.value;fitTE()});
+  ta.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();commitEdit()}});
+  ta.focus();setTimeout(()=>{ta.focus();if(i>=0&&blk===undefined)ta.setSelectionRange(ta.value.length,ta.value.length)},0);
+}
+function styleTE(){
+  if(!ed||ed.kind!=='edit')return;const{a,ta,wrap}=ed;
+  wrap.style.left=a.x*zoom+'px';wrap.style.top=a.y*zoom+'px';wrap.style.transform=`rotate(${a.rr||0}deg)`;
+  ta.style.font=cssFont(a,a.size*zoom);ta.style.lineHeight=a.lh*zoom+'px';ta.style.color=a.c;ta.style.textAlign=a.al;
+  ta.style.textIndent=(a.al==='left'||a.al==='justify'?(a.ind||0)*zoom:0)+'px';
+  ta.style.left=a.pad*zoom+'px';ta.style.top=(a.base-a.lh/2-a.size*.345)*zoom+'px';ta.style.width=a.ww*zoom+'px';
+  ta.style.background=a.bg;fitTE();
+}
+function fitTE(){const ta=ed.ta;ta.style.height='0px';ta.style.height=ta.scrollHeight+'px'}
+function commitTE(){
+  const{p,a,ta,wrap,pre,isNew,a0}=ed;ed=null;wrap.remove();delete a._ed;
+  a.text=ta.value.replace(/[ \t]+$/gm,'').replace(/\s+$/,'');relayout(a);
+  if(isNew&&JSON.stringify(a)===a0){const k=p.a.indexOf(a);if(k>=0)p.a.splice(k,1)}
+  else if(JSON.stringify(pages)!==pre){hist.push(pre);if(hist.length>80)hist.shift()}
+  if(p.a.includes(a)&&a.lines&&a.base+(a.lines.length-1)*a.lh+a.size*.3>a.ch+a.size*.6)toast('Текст стал длиннее исходного и может налезть на строки ниже. Сократите его или уменьшите размер шрифта.',6000);
+  redrawOv(p);showFmt(null);
+}
+
+/* ---------- typing new text ---------- */
+function openEdit(p,el,i,x,y){
+  commitEdit();needFonts().catch(()=>{});
+  const sz=+$('size').value;
+  const a=i>=0?p.a[i]:{t:'text',x,y:y-sz*.6,text:'',size:sz,c:color,fam:$('fam').value,b:$('fB').getAttribute('aria-pressed')==='true',i:$('fI').getAttribute('aria-pressed')==='true'};
+  const ta=document.createElement('textarea');ta.className='ed';ta.spellcheck=true;ta.lang='ru';ta.value=a.text;ta.style.whiteSpace='pre';
+  el.appendChild(ta);const pre=JSON.stringify(pages);ed={kind:'text',p,i,a,ta,pre};
+  if(i>=0){p.a.splice(i,1);redrawOv(p)}
+  ta.addEventListener('input',fitEdit);
   ta.addEventListener('keydown',e=>{if(e.key==='Escape'||(e.key==='Enter'&&(e.ctrlKey||e.metaKey))){e.preventDefault();commitEdit()}});
-  fit();setTimeout(()=>ta.focus(),0);
+  fitEdit();showFmt(a);ta.focus();setTimeout(()=>ta.focus(),0);
 }
+function fitEdit(){const{a,ta}=ed;ta.style.font=cssFont(a,a.size*zoom);ta.style.lineHeight=a.size*1.2*zoom+'px';ta.style.left=a.x*zoom+'px';ta.style.top=a.y*zoom+'px';ta.style.color=a.c;ta.style.width='10px';ta.style.height='10px';ta.style.width=ta.scrollWidth+14+'px';ta.style.height=ta.scrollHeight+'px'}
 function commitEdit(){
-  if(!ed)return;const{p,i,a,ta}=ed;ed=null;const v=ta.value.replace(/\s+$/,'');ta.remove();
-  const na={t:'text',x:a.x,y:a.y,text:v,size:a.size,c:a.c};
-  if(i>=0){if(v){p.a.splice(i,0,na)}else{snap();}}
-  else if(v){snap();p.a.push(na)}
-  redrawOv(p);
+  if(!ed)return;if(ed.kind==='edit')return commitTE();
+  const{p,i,a,ta,pre}=ed;ed=null;const v=ta.value.replace(/\s+$/,'');ta.remove();
+  const na={...a,text:v};
+  if(v)p.a.splice(i>=0?i:p.a.length,0,na);
+  if(JSON.stringify(pages)!==pre){hist.push(pre);if(hist.length>80)hist.shift()}
+  redrawOv(p);showFmt(null);
 }
-document.addEventListener('pointerdown',e=>{if(ed&&!e.target.closest('.ed')&&!e.target.closest('.ov'))commitEdit()},true);
+document.addEventListener('pointerdown',e=>{if(ed&&e.target.closest('#view')&&!e.target.closest('.ed')&&!e.target.closest('.ov'))commitEdit()},true);
+
+/* ---------- format bar ---------- */
+function showFmt(a){
+  const src=a||{fam:$('fam').value,size:+$('size').value,b:false,i:false,al:'left'};
+  $('fam').value=src.fam||'sans';
+  const s=Math.round((src.size||12)*2)/2,sel2=$('size');if(![...sel2.options].some(o=>+o.value===s)){const o=document.createElement('option');o.textContent=s;sel2.appendChild(o);[...sel2.options].sort((x,y)=>x.value-y.value).forEach(o2=>sel2.appendChild(o2))}sel2.value=String(s);
+  if(a){$('fB').setAttribute('aria-pressed',!!a.b);$('fI').setAttribute('aria-pressed',!!a.i)}
+  document.querySelectorAll('[data-al]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.al===((a&&a.al)||'left')));
+  $('hint').textContent=a&&a.t==='edit'?'Редактируете абзац. Esc или щелчок мимо — готово':tool==='edtext'?'Нажмите на любой абзац документа, чтобы исправить его':'';
+}
+function applyFmt(f,needAl){
+  if(ed){f(ed.a);if(ed.kind==='edit'){relayout(ed.a);styleTE()}else fitEdit();showFmt(ed.a);ed.ta.focus();return}
+  const p=sel&&pages.find(q=>q.id===sel.pid),a=p&&p.a[sel.i];
+  if(!a)return;if(needAl&&a.t!=='edit')return;snap();f(a);relayout(a);redrawOv(p);
+}
+$('fam').onchange=()=>applyFmt(a=>{if(isTxt(a))a.fam=$('fam').value});
+$('size').onchange=()=>{const s=+$('size').value;applyFmt(a=>{if(a.t==='edit'){a.lh=a.lh*s/a.size;a.base=a.pad+(a.base-a.pad)*s/a.size;a.size=s}else if(a.t==='text')a.size=s;else if(a.t==='pen')a.w=Math.max(1.5,s/7);else if(a.t==='rect')a.lw=Math.max(1.5,s/7)})};
+$('fB').onclick=()=>{const v=$('fB').getAttribute('aria-pressed')!=='true';$('fB').setAttribute('aria-pressed',v);applyFmt(a=>{if(isTxt(a))a.b=v})};
+$('fI').onclick=()=>{const v=$('fI').getAttribute('aria-pressed')!=='true';$('fI').setAttribute('aria-pressed',v);applyFmt(a=>{if(isTxt(a))a.i=v})};
+document.querySelectorAll('[data-al]').forEach(b=>b.onclick=()=>{if(!(ed&&ed.kind==='edit')&&!(sel))return toast('Выравнивание меняется у исправляемого абзаца');applyFmt(a=>{if(a.t==='edit')a.al=b.dataset.al},true);document.querySelectorAll('[data-al]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('colors').innerHTML=COLORS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}" aria-label="Цвет ${c}" aria-pressed="${c===color}"></button>`).join('');
+$('colors').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;color=b.dataset.c;document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b));applyFmt(a=>{if('c' in a)a.c=color})};
+document.querySelectorAll('#fmtbar button,#fmtbar .sw').forEach(b=>b.addEventListener('pointerdown',e=>e.preventDefault()));
 
 /* ---------- toolbar ---------- */
-function setTool(t){commitEdit();tool=t;document.body.dataset.tool=t;document.querySelectorAll('.tool[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(t!=='select'){sel=null;redrawAll()}}
+function setTool(t){commitEdit();tool=t;document.body.dataset.tool=t;hov=null;document.querySelectorAll('.tool[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));if(t!=='select')sel=null;redrawAll();showFmt(null);if(t==='edtext'){scanAll();needFonts().catch(()=>{})}}
 document.querySelectorAll('.tool[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
-$('colors').innerHTML=COLORS.map(c=>`<button class="sw" data-c="${c}" style="background:${c}" aria-label="Цвет ${c}" aria-pressed="${c===color}"></button>`).join('');
-$('colors').onclick=e=>{const b=e.target.closest('.sw');if(!b)return;color=b.dataset.c;document.querySelectorAll('.sw').forEach(s=>s.setAttribute('aria-pressed',s===b));applyToSel(a=>{if('c' in a)a.c=color})};
-$('size').onchange=()=>{const s=+$('size').value;applyToSel(a=>{if(a.t==='text')a.size=s;if(a.t==='pen')a.w=Math.max(1.5,s/7);if(a.t==='rect')a.lw=Math.max(1.5,s/7)})};
-function applyToSel(f){if(ed){f(ed.a);ed.ta.dispatchEvent(new Event('input'));return}const p=sel&&pages.find(q=>q.id===sel.pid);if(!p||!p.a[sel.i])return;snap();f(p.a[sel.i]);redrawOv(p)}
-function delSel(){const p=sel&&pages.find(q=>q.id===sel.pid);if(!p||!p.a[sel.i])return toast('Сначала выберите элемент инструментом «Выбор»');snap();p.a.splice(sel.i,1);sel=null;redrawOv(p)}
+function delSel(){const p=sel&&pages.find(q=>q.id===sel.pid);if(!p||!p.a[sel.i])return toast('Сначала выберите элемент инструментом «Выбор»');snap();const was=p.a[sel.i].t;p.a.splice(sel.i,1);sel=null;redrawOv(p);if(was==='edit')toast('Исходный текст абзаца восстановлен')}
 $('bDel').onclick=delSel;$('bUndo').onclick=undo;
 $('bOpen').onclick=$('bOpen2').onclick=()=>$('fOpen').click();
 $('bAdd').onclick=()=>pages.length?$('fAdd').click():$('fOpen').click();
 $('fOpen').onchange=e=>{openFiles([...e.target.files],false);e.target.value=''};
 $('fAdd').onchange=e=>{openFiles([...e.target.files],true);e.target.value=''};
-$('bBlank').onclick=()=>{if(!pages.length)return toast('Сначала откройте PDF');const l=pages[pages.length-1];const[w,h]=dsz(l);snap();pages.push({id:nid++,src:-1,idx:0,base:0,rot:0,w0:w,h0:h,a:[]});rebuild();pageEl(pages[pages.length-1].id).scrollIntoView({block:'start'})};
+$('bBlank').onclick=()=>{if(!pages.length)return toast('Сначала откройте PDF');commitEdit();const l=pages[pages.length-1];const[w,h]=dsz(l);snap();pages.push({id:nid++,src:-1,idx:0,base:0,rot:0,w0:w,h0:h,a:[]});rebuild();pageEl(pages[pages.length-1].id).scrollIntoView({block:'start'})};
 const zoomTo=z=>{commitEdit();zoom=Math.min(3,Math.max(.4,Math.round(z*10)/10));rebuild()};
 $('bZi').onclick=()=>zoomTo(zoom+.2);$('bZo').onclick=()=>zoomTo(zoom-.2);
 $('bHelp').onclick=()=>$('dHelp').showModal();$('helpOk').onclick=()=>$('dHelp').close();
 
 function placeImage(src,nw,nh,maxW){
   if(!pages.length)return toast('Сначала откройте PDF');
+  commitEdit();
   const p=pages[cur]||pages[0];const[W,H]=dsz(p);let w=Math.min(W*.4,maxW||nw),h=w*nh/nw;if(h>H*.4){h=H*.4;w=h*nw/nh}
   const el=pageEl(p.id),v=$('view');const top=Math.max(0,(v.scrollTop-el.offsetTop)/zoom+40);
   snap();p.a.push({t:'img',src,x:(W-w)/2,y:Math.min(H-h,top),w,h});setTool('select');sel={pid:p.id,i:p.a.length-1};redrawOv(p);
@@ -391,7 +659,6 @@ function placeImage(src,nw,nh,maxW){
 }
 $('bImg').onclick=()=>$('fImg').click();
 $('fImg').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{
-  // normalise to PNG (keeps transparency, keeps export simple), limit size
   const k=Math.min(1,1600/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
   placeImage(c.toDataURL('image/png'),c.width,c.height)};im.onerror=()=>toast('Не получилось прочитать картинку');im.src=r.result};r.readAsDataURL(f)};
 
@@ -415,7 +682,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.closest('textarea,input,select,dialog'))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();return}
   if(e.key==='Delete'||e.key==='Backspace'){if(sel){e.preventDefault();delSel()}return}
-  const m={v:'select',t:'text',p:'pen',h:'mark',r:'rect',w:'white'}[e.key.toLowerCase()];if(m&&!e.ctrlKey&&!e.metaKey)setTool(m);
+  const m={e:'edtext',v:'select',t:'text',p:'pen',h:'mark',r:'rect',w:'white'}[e.key.toLowerCase()];if(m&&!e.ctrlKey&&!e.metaKey&&!e.altKey)setTool(m);
 });
 
 /* ---------- drag & drop files ---------- */
@@ -427,21 +694,95 @@ addEventListener('drop',e=>{e.preventDefault();dc=0;document.body.classList.remo
 
 /* ---------- save ---------- */
 let dlP=null;try{dlP=window.claude?.use?.('downloads')||null}catch(e){dlP=null}
+const rgbHex=h=>{const n=parseInt(String(h).slice(1),16)||0;return PL.rgb((n>>16&255)/255,(n>>8&255)/255,(n&255)/255)};
+const clean=s=>s.replace(/[\u0000-\u001f\u200b-\u200f\ufeff]/g,'');
+/* ---------- removing the old text of corrected paragraphs from the page itself ----------
+   Reads the page's drawing commands, finds text that starts inside a corrected area and deletes it.
+   If anything unusual turns up, the page is left as it was (the old text then stays hidden under the cover). */
+function stripText(out,pg,rects){
+  try{
+    const C=pg.node.Contents();if(!C)return false;
+    const refs=C instanceof PL.PDFArray?C.asArray():[pg.node.get(PL.PDFName.of('Contents'))];
+    let src='';
+    for(const r of refs){const st=r instanceof PL.PDFRef?out.context.lookup(r):r;if(!(st instanceof PL.PDFRawStream))return false;
+      const by=PL.decodePDFRawStream(st).decode();let t='';for(let i=0;i<by.length;i+=8192)t+=String.fromCharCode.apply(null,by.subarray(i,i+8192));src+=t+'\n'}
+    const N=src.length,WS=' \t\r\n\f\0',DL='()<>[]{}/%';
+    const mul=(m,n)=>[m[0]*n[0]+m[1]*n[2],m[0]*n[1]+m[1]*n[3],m[2]*n[0]+m[3]*n[2],m[2]*n[1]+m[3]*n[3],m[4]*n[0]+m[5]*n[2]+n[4],m[4]*n[1]+m[5]*n[3]+n[5]];
+    let ctm=[1,0,0,1,0,0],stack=[],tm=[1,0,0,1,0,0],tlm=tm,TL=0,positioned=true,lastDrop=false,ops=[],nums=[],opStart=-1,i=0,cut=[];
+    const inside=()=>{const m=mul(tm,ctm),x=m[4],y=m[5];return rects.some(r=>x>=r[0]&&x<=r[2]&&y>=r[1]&&y<=r[3])};
+    const td=(x,y)=>{tlm=mul([1,0,0,1,x,y],tlm);tm=tlm;positioned=true};
+    while(i<N){
+      const ch=src[i];
+      if(WS.includes(ch)){i++;continue}
+      const st=i;if(opStart<0)opStart=st;
+      if(ch==='%'){while(i<N&&src[i]!=='\n'&&src[i]!=='\r')i++;if(opStart===st)opStart=-1;continue}
+      if(ch==='('){let d=0;for(;i<N;i++){const c=src[i];if(c==='\\'){i++;continue}if(c==='(')d++;else if(c===')'&&--d===0){i++;break}}continue}
+      if(ch==='<'){if(src[i+1]==='<'){i+=2;continue}while(i<N&&src[i]!=='>')i++;i++;continue}
+      if(ch==='>'){i+=src[i+1]==='>'?2:1;continue}
+      if(ch==='['||ch===']'||ch==='{'||ch==='}'){i++;continue}
+      if(ch==='/'){i++;while(i<N&&!WS.includes(src[i])&&!DL.includes(src[i]))i++;continue}
+      while(i<N&&!WS.includes(src[i])&&!DL.includes(src[i]))i++;
+      const tok=src.slice(st,i);
+      if(/^[+-]?(\d+\.?\d*|\.\d+)$/.test(tok)){nums.push(+tok);continue}
+      if(tok==='true'||tok==='false'||tok==='null')continue;
+      const op=tok,n=nums,beg=opStart;nums=[];opStart=-1;
+      const L=k=>n.slice(-k);
+      if(op==='BI'){const m=src.indexOf('ID',i);if(m<0)return false;const e=src.slice(m+3).search(/[\s]EI[\s]/);if(e<0)return false;i=m+3+e+4;continue}
+      if(op==='q')stack.push(ctm);else if(op==='Q')ctm=stack.pop()||[1,0,0,1,0,0];
+      else if(op==='cm'&&n.length>=6)ctm=mul(L(6),ctm);
+      else if(op==='BT'){tm=tlm=[1,0,0,1,0,0];positioned=true}
+      else if(op==='Td'&&n.length>=2)td(...L(2));
+      else if(op==='TD'&&n.length>=2){const[x,y]=L(2);TL=-y;td(x,y)}
+      else if(op==='Tm'&&n.length>=6){tm=tlm=L(6);positioned=true}
+      else if(op==='TL'&&n.length)TL=L(1)[0];
+      else if(op==='T*')td(0,-TL);
+      else if(op==='Tj'||op==='TJ'||op==="'"||op==='"'){
+        if(op!=='Tj'&&op!=='TJ')td(0,-TL);
+        const drop=positioned?inside():lastDrop;lastDrop=drop;positioned=false;
+        if(drop)cut.push([beg,i,op==="'"?' T* ':op==='"'?` ${L(2).join(' ')} T* `.replace(/ (\S+) (\S+) T\* $/,' $1 Tw $2 Tc T* '):' ']);
+      }
+    }
+    if(!cut.length)return true;
+    let res='',k=0;for(const[a,b,rep]of cut){res+=src.slice(k,a)+rep;k=b}res+=src.slice(k);
+    const bytes=new Uint8Array(res.length);for(let j=0;j<res.length;j++)bytes[j]=res.charCodeAt(j)&255;
+    const ref=out.context.register(out.context.flateStream(bytes));
+    pg.node.set(PL.PDFName.of('Contents'),out.context.obj([ref]));
+    return true;
+  }catch(e){console.warn('Old text left in place under the cover:',e);return false}
+}
 async function exportPdf(){
   commitEdit();
-  const out=await PL.PDFDocument.create();const loaded={};
+  const anyTxt=pages.some(p=>p.a.some(isTxt));if(anyTxt)await needFonts();
+  const out=await PL.PDFDocument.create();out.registerFontkit(window.fontkit);
+  const emb={},getF=async a=>{const k=fkey(a);return emb[k]||(emb[k]=await out.embedFont(fontBytes[k],{subset:true}))};
+  const loaded={};
   for(const p of pages){
     let pg;
     if(p.src<0)pg=out.addPage([p.w0,p.h0]);
     else{if(!loaded[p.src])loaded[p.src]=await PL.PDFDocument.load(srcs[p.src].bytes,{ignoreEncryption:true});const[cp]=await out.copyPages(loaded[p.src],[p.idx]);pg=out.addPage(cp)}
     const R=tot(p);pg.setRotation(PL.degrees(R));
-    if(p.a.length){
-      const[W,H]=dsz(p),s=3,cv=document.createElement('canvas');cv.width=Math.round(W*s);cv.height=Math.round(H*s);drawOverlay(p,cv,s,false);
+    if(!p.a.length)continue;
+    const cb=pg.getCropBox(),cx=cb.x,cy=cb.y,pw=cb.width,ph=cb.height;
+    const mp=(dx,dy)=>R===90?[cx+dy,cy+dx]:R===180?[cx+pw-dx,cy+dy]:R===270?[cx+pw-dy,cy+ph-dx]:[cx+dx,cy+ph-dy];
+    const at=(a,lx,ly)=>{const d=L2D(a,lx,ly);return mp(d[0],d[1])};
+    const ang=(a,ly)=>{const p0=at(a,0,ly),p1=at(a,10,ly);return Math.atan2(p1[1]-p0[1],p1[0]-p0[0])*180/Math.PI};
+    const vtext=async(a,lines)=>{const f=await getF(a);for(const[s,lx,ly]of lines){const q=at(a,lx,ly),t=clean(s);if(t)pg.drawText(t,{x:q[0],y:q[1],size:a.size,font:f,color:rgbHex(a.c),rotate:PL.degrees(ang(a,ly))})}};
+    // 1) corrected paragraphs: take the old text out, cover its place, write the new one as real text
+    const eds=p.a.filter(a=>a.t==='edit');
+    if(eds.length&&p.src>=0)stripText(out,pg,eds.map(a=>{const ps=[[0,0],[a.cw,0],[0,a.ch],[a.cw,a.ch]].map(([u,v])=>at(a,u,v)),xs=ps.map(q=>q[0]),ys=ps.map(q=>q[1]);return[Math.min(...xs)-.5,Math.min(...ys)-.5,Math.max(...xs)+.5,Math.max(...ys)+.5]}));
+    for(const a of eds){
+      const o=at(a,0,a.ch);pg.drawRectangle({x:o[0],y:o[1],width:a.cw,height:a.ch,color:rgbHex(a.bg),rotate:PL.degrees(ang(a,a.ch))});
+      const f=await getF(a),list=[];layoutLines(a,(s,x,y)=>list.push([s,x,y]),s=>f.widthOfTextAtSize(clean(s),a.size));await vtext(a,list);
+    }
+    // 2) drawings, highlights, pictures — as one transparent layer
+    if(p.a.some(a=>!isTxt(a))){
+      const[W,H]=dsz(p),s=3,cv=document.createElement('canvas');cv.width=Math.round(W*s);cv.height=Math.round(H*s);drawOverlay(p,cv,s,false,a=>!isTxt(a));
       const png=await new Promise(r=>cv.toBlob(b=>b.arrayBuffer().then(r),'image/png'));const im=await out.embedPng(png);
-      const cb=pg.getCropBox(),cx=cb.x,cy=cb.y,pw=cb.width,ph=cb.height;
       const P={0:[cx,cy],90:[cx+pw,cy],180:[cx+pw,cy+ph],270:[cx,cy+ph]}[R];
       pg.drawImage(im,{x:P[0],y:P[1],width:W,height:H,rotate:PL.degrees(R)});
     }
+    // 3) newly typed text, as real text
+    for(const a of p.a.filter(a=>a.t==='text'))await vtext({...a,rr:0},a.text.split('\n').map((l,k)=>[l,0,a.size*.945+k*a.size*1.2]));
   }
   return out.save();
 }
@@ -457,22 +798,40 @@ $('bSave').onclick=async()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Готово: файл сохранён в «Загрузки»');
 };
 
-/* ---------- sample document, so the editor opens ready to try ---------- */
+/* ---------- sample document with a real text layer, so the editor opens ready to try ---------- */
 async function sample(){
   if(!PL||!PJ){toast('Не загрузились нужные модули. Проверьте, что папка vendor лежит рядом с index.html.');return}
-  const doc=await PL.PDFDocument.create();
-  const mk=(draw)=>{const c=document.createElement('canvas');c.width=1240;c.height=1754;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,1240,1754);x.fillStyle='#06222e';draw(x);return c.toDataURL('image/png')};
-  const p1=mk(x=>{x.font='600 64px Inter, Arial';x.fillText('Договор оказания услуг',120,220);x.font='32px Inter, Arial';x.fillStyle='#456';x.fillText('г. Москва                                                              «__» ________ 2026 г.',120,300);
-    x.fillStyle='#06222e';x.font='30px Inter, Arial';const t=['1. Исполнитель обязуется выполнить работы, указанные','в приложении № 1, а Заказчик — принять и оплатить их.','','2. Срок выполнения работ — 30 календарных дней','с момента подписания настоящего договора.','','3. Стоимость работ составляет 120 000 рублей.','','4. Оплата производится в течение 5 рабочих дней','после подписания акта выполненных работ.'];t.forEach((l,i)=>x.fillText(l,120,420+i*52));
-    x.fillText('Заказчик: ____________________',120,1400);x.fillText('Исполнитель: ____________________',120,1480)});
-  const p2=mk(x=>{x.font='600 56px Inter, Arial';x.fillText('Приложение № 1',120,220);x.font='30px Inter, Arial';['Перечень работ:','— подготовка макета','— согласование с заказчиком','— сдача готового результата'].forEach((l,i)=>x.fillText(l,120,340+i*56))});
-  for(const s of[p1,p2]){const im=await doc.embedPng(s);const pg=doc.addPage([595.28,841.89]);pg.drawImage(im,{x:0,y:0,width:595.28,height:841.89})}
+  try{await needFonts()}catch(e){return}
+  const doc=await PL.PDFDocument.create();doc.registerFontkit(window.fontkit);
+  const R=await doc.embedFont(fontBytes['serif-r'],{subset:true}),B=await doc.embedFont(fontBytes['serif-b'],{subset:true});
+  const W=595.28,H=841.89,L=72,TW=W-2*L,ink=PL.rgb(.08,.08,.1);
+  const mk=()=>doc.addPage([W,H]);
+  const T=(pg,s,x,y,f,sz)=>pg.drawText(s,{x,y:H-y,size:sz,font:f,color:ink});
+  const para=(pg,txt,y,o={})=>{const sz=o.size||12,f=o.font||R,lh=sz*1.42,ind=o.ind||0;const ws=txt.split(' ');const lines=[];let line='',first=true;
+    for(const w of ws){const t=line?line+' '+w:w;if(f.widthOfTextAtSize(t,sz)<=TW-(first?ind:0)){line=t;continue}lines.push(line);line=w;first=false}lines.push(line);
+    lines.forEach((ln,k)=>{const x0=L+(k?0:ind),wd=TW-(k?0:ind);if(o.just&&k<lines.length-1){const pw=ln.split(' '),tw=pw.reduce((t,w)=>t+f.widthOfTextAtSize(w,sz),0),g=(wd-tw)/(pw.length-1);let cx=x0;for(const w of pw){T(pg,w,cx,y+k*lh,f,sz);cx+=f.widthOfTextAtSize(w,sz)+g}}else T(pg,ln,x0,y+k*lh,f,sz)});
+    return y+lines.length*lh+(o.after??8)};
+  const p1=mk();let y=96;
+  const ttl='Договор оказания услуг № 17';T(p1,ttl,(W-B.widthOfTextAtSize(ttl,16))/2,y,B,16);y+=40;
+  T(p1,'г. Москва',L,y,R,12);const dt='25 декабря 2026 г.';T(p1,dt,W-L-R.widthOfTextAtSize(dt,12),y,R,12);y+=36;
+  y=para(p1,'ООО «Ромашка», именуемое в дальнейшем «Заказчик», в лице генерального директора Петрова Петра Петровича, действующего на основании Устава, с одной стороны, и ИП Сидоров Сергей Сергеевич, именуемый в дальнейшем «Исполнитель», с другой стороны, заключили настоящий договор о нижеследующем.',y,{ind:28,just:true,after:14});
+  y=para(p1,'1. Предмет договора',y,{font:B,after:6});
+  y=para(p1,'1.1. Исполнитель обязуется оказать услуги по разработке макета сайта, а Заказчик обязуется принять и оплатить эти услуги в порядке и сроки, предусмотренные настоящим договором.',y,{just:true});
+  y=para(p1,'1.2. Срок оказания услуг — 30 (тридцать) календарных дней с момента подписания договора.',y,{after:14});
+  y=para(p1,'2. Стоимость и порядок оплаты',y,{font:B,after:6});
+  y=para(p1,'2.1. Стоимость услуг составляет 120 000 (сто двадцать тысяч) рублей, НДС не облагается.',y);
+  y=para(p1,'2.2. Оплата производится в течение 5 (пяти) рабочих дней после подписания сторонами акта оказанных услуг.',y,{just:true,after:60});
+  T(p1,'Заказчик: _______________ / Петров П. П.',L,y,R,12);y+=34;T(p1,'Исполнитель: _______________ / Сидоров С. С.',L,y,R,12);
+  const p2=mk();y=96;y=para(p2,'Приложение № 1',y,{font:B,size:14,after:12});
+  y=para(p2,'Перечень услуг:',y,{after:4});['— подготовка структуры сайта;','— разработка макета главной страницы;','— согласование макета с Заказчиком;','— передача готовых файлов.'].forEach(s=>{y=para(p2,s,y,{after:0})});
   const bytes=new Uint8Array(await doc.save());
-  srcs=[];pages=await loadBytes(bytes);fileName='пример.pdf';
-  pages[0].a.push({t:'mark',x:56,y:197,w:405,h:22,c:'#f5c400'},{t:'text',x:330,y:665,text:'Иванов И. И.',size:16,c:'#1f5fd6'});
-  $('note').classList.add('show');rebuild();
+  if(pages.length)return;
+  srcs=[];pages=await loadBytes(bytes);fileName='пример.pdf';fitZoom();
+  $('note').classList.add('show');rebuild();scanAll();showFmt(null);
+  toast('Нажмите на любой абзац и исправьте текст — как в Word',5000);
 }
-document.fonts?.ready?.then(sample)||sample();
+(document.fonts?.ready||Promise.resolve()).then(sample);
+showFmt(null);
 }
 </script>
 </body>
